@@ -320,7 +320,7 @@ function App() {
                     {w ? r.note_name : r.world_name}
                     <small>
                       {w
-                        ? "Open board"
+                        ? (r.editable ? "Open board · Can edit" : "Open board · View only")
                         : r.owner
                           ? "Your world"
                           : "Shared with you"}

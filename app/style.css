@@ -34,3 +34,8 @@ select {
 .row {
   align-items: center;
 }
+
+.board { max-height: 70vh; }
+.board-menu { position: fixed; z-index: 5; display: grid; gap: 6px; width: 218px; padding: 12px; max-height: 90vh; overflow: auto; box-shadow: 0 8px 30px #100d18aa; }
+.board-menu label, .card-controls label { display: flex; align-items: center; gap: 6px; }
+.board-menu input { min-width: 0; width: 100%; }
