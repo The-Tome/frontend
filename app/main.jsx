@@ -107,7 +107,7 @@ function App() {
         )}
         {user && <button onClick={() => signOut(auth)}>Sign out</button>}
       </header>
-      <main>
+      <main className={n ? "board-page" : undefined}>
         {error && <aside role="alert">{error}</aside>}
         {user === undefined ? (
           "Loading…"
@@ -180,7 +180,7 @@ function App() {
                 {invites.map((i) => (
                   <div key={i.id}>
                     <p>
-                      @{i.username} invited you to {i.title} as {i.role}.
+                      @{i.username} invited you to {i.title}.
                     </p>
                     {["Accept", "Decline"].map((s, k) => (
                       <button
@@ -263,7 +263,7 @@ function App() {
             {panel === "share" &&
               members.map((m) => (
                 <p key={m.id}>
-                  @{m.username} · {m.role} ·{" "}
+                  @{m.username} · 
                   {m.accepted ? "Participant" : "Invited"}{" "}
                   <button
                     onClick={() =>
@@ -284,16 +284,12 @@ function App() {
                     kind: n ? "note" : "world",
                     id: note ?? world,
                     to: d.username,
-                    role: d.role,
                   });
                   P("sent");
                 },
                 <>
                   {username}
-                  <select name="role" aria-label="Permission">
-                    <option value="viewer">Can view</option>
-                    <option value="editor">Can edit</option>
-                  </select>
+
                   <button>Invite</button>
                 </>,
               )}
@@ -320,7 +316,7 @@ function App() {
                     {w ? r.note_name : r.world_name}
                     <small>
                       {w
-                        ? (r.editable ? "Open board · Can edit" : "Open board · View only")
+                        ? "Open board"
                         : r.owner
                           ? "Your world"
                           : "Shared with you"}
