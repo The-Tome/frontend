@@ -1,0 +1,36 @@
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header button:first-of-type {
+  margin-left: auto;
+}
+header button {
+  font: 14px system-ui;
+}
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0;
+}
+input,
+select {
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 9px;
+  background: #fff3db;
+  color: #24192a;
+}
+.board {
+  max-height: 55vh;
+}
+.editor {
+  background: #f4e6c8;
+  color: #352539;
+  padding: 12px;
+}
+.row {
+  align-items: center;
+}
