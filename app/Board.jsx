@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Stage, Layer, Group, Rect, Ellipse, Text } from "react-konva";
+import ResizeHandles from "./ResizeHandles";
 import { api } from "./auth";
 
 const WIDTH = 2400, HEIGHT = 1600;
@@ -23,6 +24,7 @@ export default function Board({note,onSaved}) {
   const [sel,select] = useState(0), [revision,setRevision] = useState(note.revision);
   const [status,setStatus] = useState(""), [busy,setBusy] = useState(false);
   const [menu,setMenu] = useState(null), [placing,setPlacing] = useState(false);
+  const [dragging,setDragging] = useState(false);
   const [editing,setEditing] = useState(null);
   const viewport = useRef(null), popup = useRef(null);
   const writable = !busy, card = cards[sel];
@@ -72,12 +74,13 @@ export default function Board({note,onSaved}) {
           const inset=c.shape==="oval"?0.15:0;
           return <Group key={i} x={c.x} y={c.y} draggable={writable&&!placing&&editing!==i} onDblClick={()=>writable&&beginEdit(i)} onDblTap={()=>writable&&beginEdit(i)}
             onClick={()=>{if(!placing) select(i)}} onTap={()=>{if(!placing)select(i)}} onContextMenu={e=>context(e,i)}
-            onDragStart={()=>select(i)} onDragEnd={e=>{const bounded=constrain({...c,...e.target.position()});e.target.position({x:bounded.x,y:bounded.y});edit(i,bounded)}}>
+            onDragStart={()=>{select(i);setDragging(true)}} onDragEnd={e=>{setDragging(false);const bounded=constrain({...c,...e.target.position()});e.target.position({x:bounded.x,y:bounded.y});edit(i,bounded)}}>
             {c.shape==="oval"?<Ellipse x={c.width/2} y={c.height/2} radiusX={c.width/2} radiusY={c.height/2} {...paint}/>:<Rect width={c.width} height={c.height} cornerRadius={c.shape==="rounded"?20:0} {...paint}/>}
             <Text visible={editing!==i} x={c.width*inset} y={c.height*inset} width={c.width*(1-2*inset)} height={c.height*(1-2*inset)} padding={12} text={c.text} fontFamily="Georgia" fontSize={19} fill="#342334"/>
           </Group>
         })}
       </Layer></Stage>
+      {card && writable && editing===null && !placing && !dragging && <ResizeHandles card={card} boardWidth={WIDTH} boardHeight={HEIGHT} onResize={patch=>edit(sel,patch)}/>}
       {editing!==null && cards[editing] && (() => {
         const c=cards[editing], inset=c.shape==="oval"?0.15:0;
         return <textarea autoFocus aria-label="Shape text" className="inline-card-text" style={{left:c.x+c.width*inset,top:c.y+c.height*inset,width:c.width*(1-2*inset),height:c.height*(1-2*inset)}} value={c.text} maxLength={4000} onChange={e=>edit(editing,{text:e.target.value})} onBlur={()=>setEditing(null)} onKeyDown={e=>{if(e.key==="Escape" || (e.key==="Enter"&&(e.metaKey||e.ctrlKey))) e.currentTarget.blur()}}/>;

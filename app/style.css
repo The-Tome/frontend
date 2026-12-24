@@ -47,3 +47,19 @@ main.board-page { max-width: none; padding: 10px clamp(8px, 1.5vw, 24px); }
 .board-page .board { height: max(48vh, calc(100dvh - 225px)); max-height: none; }
 .drawing { position: relative; }
 textarea.inline-card-text { position: absolute; margin: 0; padding: 12px; background: transparent; color: #342334; font: 19px/1 Georgia, serif; border: 0; resize: none; }
+
+.resize-handle {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--brass);
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--ivory);
+  font: bold 16px/1 system-ui;
+  touch-action: none;
+  user-select: none;
+}
